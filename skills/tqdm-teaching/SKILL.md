@@ -24,6 +24,16 @@ The usual order, each step only if the person wants it:
 3. `class_assign` with labs and courses. A course assigns its lessons.
 4. For an exam: `exam_rules_set` (attempts, open and close times, pass mark) and `member_extra_time` for a student who needs it.
 
+## Suggest the settings
+
+Propose these values yourself, each with a one-line reason, and tell the person they can change any of them. If a value cannot be changed from here later (a join link once made, an exam rule once set, which only the web app clears), say so before asking. If they ask for more than about twice a suggestion, say once that it holds machines and lab time longer, then do what they ask.
+
+- Join link: `max_uses` the class size plus 10%, at least 2 spare, never more than the free seats (`seats` minus `seats_taken` in `org`, quotas). `expires_at` the day after the class, at most 7 days away.
+- Exam rules: 1 attempt, 2 if the teacher wants a retry. `opens_at` the class start and `closes_at` 30 minutes later; the close stops new starts only, so nobody is cut off. Ask for the pass mark, never suggest one.
+- Extra time: no suggestion. Use the figure the person gives.
+- After a class: say how many sessions `classes` still shows live for it; ending them is done on the web.
+- Never suggest seats, quotas, the daily allowance, lab hours, or how many students should start at once.
+
 ## Approvals
 
 Every write asks the person first and shows exactly what will change. Do not ask them again yourself, and never describe a change as done before the tool says so.

@@ -5,15 +5,13 @@ title: "Find who listens on a port"
 description: "Find the process behind an open port with ss, then stop it."
 topics: [linux, networking]
 mode: lesson
+length: 15m
 ttl: 30m
-
-network:
-  egress: []
 
 machines:
   - name: box
     image: base:6.1.167
-    resources: {cpus: 1, mem: 512MiB}
+    resources: {cpus: 1, mem: 256MiB}
 
 tasks:
   find-pid:
