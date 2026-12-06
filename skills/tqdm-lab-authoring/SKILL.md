@@ -11,7 +11,7 @@ The grammar, every key, every limit and every refusal are in the `lab_reference`
 
 ## The loop
 
-1. `whoami`. If it fails, `tqctl` is missing, too old (needs v0.10.0+) or not signed in: tell the author to install it from https://docs.tqdm.sh/installation/ and run `tqctl auth login`. If `can_publish` is false (their organisation's publishing is off, or they are on their own account), you can still write and validate, but preview and push are refused.
+1. `whoami`. If it fails, `tqctl` is missing, too old (needs v0.11.0+) or not signed in: tell the author to install it from https://docs.tqdm.sh/installation/ and run `tqctl auth login`. If `can_publish` is false (their organisation's publishing is off, or they are on their own account), you can still write and validate, but preview and push are refused.
 2. `lab_reference`, once per conversation.
 3. Write the lab with `tqctl lab new <slug>` (through the author's shell) or by hand. Slugs are `tqdm-<title-in-kebab-case>` unless the author picks one.
 4. `lab_validate` until it answers `ok`. Fix the exact line the refusal names.
@@ -26,7 +26,7 @@ The grammar, every key, every limit and every refusal are in the `lab_reference`
 
 ## Questions about the organisation
 
-`labs`, `sessions`, `people` and `usage` answer questions such as "who finished the port lab this week" or "how many hours did we use in October". They name people by username only. What they return depends on the login: an owner sees the organisation, a member sees only their own sessions.
+`labs`, `sessions`, `people` and `usage` answer questions such as "who finished the port lab this week" or "how many hours did we use in October". They name people by username only. What they return depends on the login: an owner sees the organisation, a member sees only their own sessions. Classes, invitations and assigning labs are the `tqdm-teaching` skill's.
 
 ## Checks
 
@@ -36,6 +36,14 @@ The grammar, every key, every limit and every refusal are in the `lab_reference`
 - Give every task `auto:` (for example `auto: 5s`) so the cockpit turns it green without a button.
 - An exam runs its checks only at submit, so `preview_check` refuses them. Prove an exam's checks in a preview of a copy with `mode: lesson`, then push the exam.
 - Keep checks fast and quiet (`-q`, `-s`, `-m 2` on curl). A short `timeout:` catches a hang.
+
+## Lessons, playgrounds and courses
+
+- `mode: lesson` (the default) is prose with task cards; `mode: playground` is a machine with no checks, which the student can extend an hour at a time up to 8 h; `mode: exam` is graded once at submit.
+- Give a lesson `length` (how long it takes a person, not the session's `ttl`) and up to eight `objectives`, one line each: the app shows them before the student starts.
+- A lab on a desktop image (`guacamole`, `kali-desktop`) marks its http exposure `desktop: true` and opens on the desktop, signed in.
+- `start_after` on a machine waits for the machines it names to be ready, init scripts included.
+- Courses are the platform's: an organisation author cannot write one. A teacher assigns an existing course to a class.
 
 ## Choices
 
