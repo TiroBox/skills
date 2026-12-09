@@ -1,6 +1,6 @@
 # Lesson design
 
-How a TQDM Labs lesson is written and drawn. Follow it unless the author gave their own structure.
+How a TiroBox lesson is written and drawn. Follow it unless the author gave their own structure.
 
 A lesson is a guided read. The prose teaches and carries every command; the student types along in the terminal beside it. Tasks are checkpoints that only confirm a step happened. Clear, simple text beats complete text.
 
@@ -8,7 +8,7 @@ Read one of `examples/meet-the-shell/lab.md` or `examples/move-around/lab.md` be
 
 ## The lesson, in order
 
-1. Front matter: `kind: Lab`, `slug: tqdm-<title words>`, `title`, one-line `description`, `topics`, `length`, `objectives`, `mode: lesson`, `ttl`, `machines`, `tasks` (the checks).
+1. Front matter: `kind: Lab`, `slug: tirobox-<title words>`, `title`, one-line `description`, `topics`, `length`, `objectives`, `mode: lesson`, `ttl`, `machines`, `tasks` (the checks).
 2. Title (`#`), then one or two sentences on what the student will learn. Nothing else before the first section.
 3. Sections (`##`), one idea each, in this order inside:
    - one or two short paragraphs: what it is, why it matters

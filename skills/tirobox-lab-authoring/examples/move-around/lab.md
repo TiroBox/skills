@@ -1,6 +1,6 @@
 ---
 kind: Lab
-slug: tqdm-move-around-the-linux-file-system
+slug: tirobox-move-around-the-linux-file-system
 title: "Move around the Linux file system"
 description: "Find your way through a Linux machine with pwd, ls and cd, and tell an absolute path from a relative one."
 topics: [linux, shell]

@@ -1,6 +1,6 @@
 ---
 kind: Lab
-slug: tqdm-meet-the-shell
+slug: tirobox-meet-the-shell
 title: "Meet the shell"
 description: "Learn what the shell is, run your first commands, and read a command's manual."
 topics: [linux, shell]

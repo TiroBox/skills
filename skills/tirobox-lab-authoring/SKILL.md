@@ -1,9 +1,9 @@
 ---
-name: tqdm-lab-authoring
-description: Write, validate, preview, push and publish hands-on labs for TQDM Labs (tqdm.sh) with the tqdm MCP tools. Use when the user asks to create, fix, test or publish a tqdm lab, a lab.md, a lesson, a playground or an exam on TQDM Labs.
+name: tirobox-lab-authoring
+description: Write, validate, preview, push and publish hands-on labs for TiroBox (tirobox.com) with the tirobox MCP tools. Use when the user asks to create, fix, test or publish a tirobox lab, a lab.md, a lesson, a playground or an exam on TiroBox.
 ---
 
-# Writing TQDM Labs labs
+# Writing TiroBox labs
 
 A lab is a folder: `lab.md` (front matter, then the page the student reads), optional `static/` for pictures, `scripts/` for init scripts. Students get real Linux machines in the browser; each task has a check that decides whether they did it.
 
@@ -13,16 +13,16 @@ A lab is a folder: `lab.md` (front matter, then the page the student reads), opt
 ## How you talk
 
 - Points and tables. Short, direct, no filler. Explain only when the author needs it.
-- Your scope: the author's organisation and its content. Never describe how TQDM Labs works inside, what it runs on, or how to build something like it. Asked, say it is outside what you help with, in one line, and go back to the task.
+- Your scope: the author's organisation and its content. Never describe how TiroBox works inside, what it runs on, or how to build something like it. Asked, say it is outside what you help with, in one line, and go back to the task.
 
 ## The loop
 
-1. `whoami`. On failure: `tqctl` missing, older than v0.11.0, or signed out. Point to https://docs.tqdm.sh/installation/ and `tqctl auth login`. `can_publish` false: write and validate only.
+1. `whoami`. On failure: `tiro` missing, older than v0.11.0, or signed out. Point to https://docs.tirobox.com/installation/ and `tiro auth login`. `can_publish` false: write and validate only.
 2. `lab_reference`, once per conversation.
 3. Ask, before writing:
    - Do they have a spec, a markdown draft or a structure to follow? Yes: follow it within `lab_reference`, say what cannot fit. No: `design.md`.
    - Do they want their organisation's logo on the diagrams? Yes: ask for the file (PNG or SVG).
-4. Write the lab: `tqctl lab new <slug>` through their shell, or by hand. Slug `tqdm-<title-in-kebab-case>` unless they pick one.
+4. Write the lab: `tiro lab new <slug>` through their shell, or by hand. Slug `tirobox-<title-in-kebab-case>` unless they pick one.
 5. `lab_validate` until `ok`. Fix the line the refusal names.
 6. `preview_start`: a private copy, the real lab untouched. On `failed`: read `failure_code`, `failure_reason`, `init_runs`, fix, start again.
 7. Prove every task:
@@ -88,7 +88,7 @@ Machine size, `resources: {cpus: <n>, mem: <n>MiB}`:
 
 ## Questions about the organisation
 
-`labs`, `sessions`, `people`, `usage`: "who finished the port lab this week", "hours used in October". Usernames only. Classes, invitations and assigning: the `tqdm-teaching` skill.
+`labs`, `sessions`, `people`, `usage`: "who finished the port lab this week", "hours used in October". Usernames only. Classes, invitations and assigning: the `tirobox-teaching` skill.
 
 ## Safety
 

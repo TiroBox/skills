@@ -1,16 +1,16 @@
 {
-  "name": "tqdm-labs",
-  "version": "0.2.0",
-  "description": "Write labs and run your organisation and classes on TQDM Labs with your agent: the tools from tqctl mcp, the lab authoring skill and the teaching skill.",
+  "name": "tirobox",
+  "version": "0.3.0",
+  "description": "Write labs and run your organisation and classes on TiroBox with your agent: the tools from tiro mcp, the lab authoring skill and the teaching skill.",
   "author": {
     "name": "Zeyad AbuLaban",
     "url": "https://github.com/zAbuQasem"
   },
-  "homepage": "https://docs.tqdm.sh",
-  "repository": "https://github.com/tqdm-labs/skills",
+  "homepage": "https://docs.tirobox.com",
+  "repository": "https://github.com/TiroBox/skills",
   "license": "Apache-2.0",
   "keywords": [
-    "tqdm",
+    "tirobox",
     "labs",
     "training",
     "mcp"

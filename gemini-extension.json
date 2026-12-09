@@ -1,10 +1,10 @@
 {
-  "name": "tqdm-labs",
-  "version": "0.2.0",
+  "name": "tirobox",
+  "version": "0.3.0",
   "contextFileName": "AGENTS.md",
   "mcpServers": {
-    "tqdm": {
-      "command": "tqctl",
+    "tirobox": {
+      "command": "tiro",
       "args": [
         "mcp"
       ]

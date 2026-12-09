@@ -1,7 +1,7 @@
 """An example lesson draw.py (permissions): copy it beside a lab.md, point SKILL at this folder, run python3 draw.py."""
 import glob, os, subprocess, sys
 
-SKILL = os.environ.get("TQDM_DIAGRAMS", os.path.expanduser("~/.agents/skills/tqdm-lab-authoring/diagrams"))
+SKILL = os.environ.get("TIRO_DIAGRAMS", os.path.expanduser("~/.agents/skills/tirobox-lab-authoring/diagrams"))
 sys.path.insert(0, SKILL)
 from kit import *  # noqa: E402,F403
 

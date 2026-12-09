@@ -1,14 +1,14 @@
 {
-  "name": "tqdm",
+  "name": "tirobox",
   "owner": {
-    "name": "TQDM Labs"
+    "name": "TiroBox"
   },
-  "description": "The TQDM Labs plugin: lab authoring and teaching.",
+  "description": "The TiroBox plugin: lab authoring and teaching.",
   "plugins": [
     {
-      "name": "tqdm-labs",
+      "name": "tirobox",
       "source": "./",
-      "description": "Write labs and run your organisation and classes on TQDM Labs with your agent."
+      "description": "Write labs and run your organisation and classes on TiroBox with your agent."
     }
   ]
 }

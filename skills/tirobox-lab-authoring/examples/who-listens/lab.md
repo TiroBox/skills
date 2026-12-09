@@ -1,6 +1,6 @@
 ---
 kind: Lab
-slug: tqdm-find-who-listens
+slug: tirobox-find-who-listens
 title: "Find who listens on a port"
 description: "Find the process behind an open port with ss, then stop it."
 topics: [linux, networking]

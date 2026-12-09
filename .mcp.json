@@ -1,5 +1,5 @@
 {
   "mcpServers": {
-    "tqdm": { "command": "tqctl", "args": ["mcp"] }
+    "tirobox": { "command": "tiro", "args": ["mcp"] }
   }
 }

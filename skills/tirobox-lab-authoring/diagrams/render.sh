@@ -4,7 +4,7 @@
 # without it the renderer ignores this fontconfig and falls back to a system font.
 set -eu
 here=$(cd "$(dirname "$0")/.." && pwd)
-cache=${TMPDIR:-/tmp}/tqdm-fontcache
+cache=${TMPDIR:-/tmp}/tirobox-fontcache
 mkdir -p "$cache"
 conf=$cache/fonts.conf
 cat >"$conf" <<EOF
