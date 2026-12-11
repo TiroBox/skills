@@ -58,8 +58,8 @@ Machine size, `resources: {cpus: <n>, mem: <n>MiB}`:
 | Kubernetes, two nodes | 1 a machine | 1536MiB a machine |
 | Desktop | 2 | 2048MiB |
 
-- More `cpus` only for a task that runs something in parallel.
-- Lightest image that teaches it: base, then docker, then k3s; a desktop only when the lesson needs a screen.
+- More `cpus` only for a task that runs something in parallel. A machine has at most 2 vCPUs and 4096MiB; a lab at most 4 machines.
+- Lightest image that teaches it: a base (`debian-12` unless the lesson needs another distribution), then docker, then k3s; a desktop only when the lesson needs a screen.
 - One machine unless the lesson is about the network between machines. A hidden machine counts, and turns off the default save.
 - `start_after` only when a machine needs another ready first.
 - Checked tasks make a lesson, never a playground. An exam only for graded work.
@@ -81,7 +81,7 @@ Machine size, `resources: {cpus: <n>, mem: <n>MiB}`:
 - Internet: leave it open. Close it only when the author says access must be limited (`egress: []`, or a list of names), then prove every solution and check in a preview with it set. No named list on a desktop lab with a browser. Quote entries starting with `*`.
 - Never use addresses in `172.16.0.0/12`.
 - Init scripts (`scripts/init_<nn>_<name>.sh`, `# machine:` header) set per-session state: a seeded file, a process, a broken config. Long-running processes via `systemd-run`. Never install or download software in one: use an image.
-- Name only images `image_list` returns, by a tag of one build (`base:6.1.167`, `base:6.1.167-hf01`), never `latest` or `dev`.
+- Name only images `image_list` returns, as `<image>:<kernel version>` (`debian-12:6.1.167`). Each image has one tag per kernel, so never `latest`, `dev` or an old name such as `base`.
 - Saving: a lesson or playground of one machine is saved between sessions, an exam never. With more machines, only with `save: true`, and only the first machine that is not hidden. Put the student's machine first.
 - `save: true` only when the first machine keeps nothing naming another machine. Never for a cluster, machines that SSH to each other, or init scripts that depend on each other.
 - A saved lab comes back as a reboot with a new address; init scripts do not run again, `/run` and `/tmp` are empty. Needed at every start: an enabled systemd unit, or `save: false`. Software that stores its own address (a k3s server): declared addresses (`network.subnet`, `address`) or `save: false`.

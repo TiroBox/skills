@@ -116,7 +116,7 @@ It needs Python 3 and `rsvg-convert` (`brew install librsvg`, `apt install librs
 
 ## The lesson machine
 
-The `base` image:
+The `debian-12` image (other bases differ):
 
 - Debian 12 with systemd, so `systemctl` and `journalctl` work. `man` and `--help` work.
 - No `cron`: schedule with systemd timers.

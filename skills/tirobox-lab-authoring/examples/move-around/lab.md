@@ -14,7 +14,7 @@ ttl: 45m
 
 machines:
   - name: box
-    image: base:6.1.167
+    image: debian-12:6.1.167
     resources: {cpus: 1, mem: 256MiB}
 
 tasks:

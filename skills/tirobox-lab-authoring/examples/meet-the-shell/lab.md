@@ -14,11 +14,11 @@ ttl: 45m
 
 machines:
   - name: box
-    image: base:6.1.167
+    image: debian-12:6.1.167
     resources: {cpus: 1, mem: 256MiB}
 
 # zsh writes each command to the history file as it runs (inc_append_history in
-# the base image), so the checks read what the student actually typed
+# every base image), so the checks read what the student actually typed
 tasks:
   first-command:
     machine: box
