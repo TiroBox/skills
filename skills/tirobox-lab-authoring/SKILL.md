@@ -77,6 +77,7 @@ Machine size, `resources: {cpus: <n>, mem: <n>MiB}`:
 - `mode: lesson` (default): prose with checkpoints. `playground`: a machine, no checks. `exam`: graded once at submit.
 - `length` and up to eight `objectives` show before the student starts.
 - A desktop image (`guacamole`, `kali-desktop`) marks its http exposure `desktop: true` and opens signed in.
+- `editor: true` on one machine adds an Editor tab (VS Code in the browser on the student's home). Use it when the lesson is about writing or reading code in several files, not for a one-line change. Any image, nothing to install. Give that machine at least `1GiB`, `2GiB` if the lesson installs an extension. Never a hidden machine, never an exam. Extensions need internet access (`open-vsx.org`, `*.open-vsx.org` in a named list).
 - Courses are the platform's. A teacher assigns an existing course to a class.
 - Internet: leave it open. Close it only when the author says access must be limited (`egress: []`, or a list of names), then prove every solution and check in a preview with it set. No named list on a desktop lab with a browser. Quote entries starting with `*`.
 - Never use addresses in `172.16.0.0/12`.
