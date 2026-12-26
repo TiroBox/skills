@@ -17,6 +17,18 @@ The tools act as the signed-in person with their role. An owner runs the whole o
 1. `whoami`. If it fails, `tiro` is missing, older than v0.11.0, or not signed in: tell the person to install it from https://docs.tirobox.com/installation/ and run `tiro auth login`. The write tools need that sign-in; an API key reads only.
 2. Read before you change: `classes`, `org`, `people`, `labs` (which lists courses too).
 
+## Which organisation
+
+`whoami` returns the organisation in use (`org`) and every one the person can act in (`orgs`).
+
+Their own account is in `orgs` too, with the role `personal`: it is not an organisation, so do not count it.
+
+- One organisation, or no `orgs`: say nothing about it. `whoami` on their own account: `org_use` the organisation first.
+- More than one: before the first change (every tool that writes), say in one line which organisation you are about to change, for example "This goes to **htu**, as owner." Say it again whenever it changes. Not in the one they mean: `org_use`, then say so.
+- They named the organisation themselves for this work: use `org_use` if it is not the one in use, and do not say it again.
+- They have several and it is not clear which they mean: ask before the first change.
+- Working through a shell instead of the tools: `tiro org ls`, and `--org <org>` on every command that changes something.
+
 ## Setting up a class
 
 The usual order, each step only if the person wants it:
