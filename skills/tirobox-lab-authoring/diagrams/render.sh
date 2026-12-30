@@ -1,7 +1,5 @@
 #!/bin/sh
-# render.sh file.svg [more.svg ...]: each SVG to a PNG beside it at 2x (the SVG is removed), with the
-# skill's own Inter and JetBrains Mono. PANGOCAIRO_BACKEND=fc is required on macOS:
-# without it the renderer ignores this fontconfig and falls back to a system font.
+# Use the bundled fonts on macOS and Linux. Render only disposable SVG inputs.
 set -eu
 here=$(cd "$(dirname "$0")/.." && pwd)
 cache=${TMPDIR:-/tmp}/tirobox-fontcache

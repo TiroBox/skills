@@ -4,24 +4,17 @@ How a TiroBox lesson is written and drawn. Follow it unless the author gave thei
 
 A lesson is a guided read. The prose teaches and carries every command; the student types along in the terminal beside it. Tasks are checkpoints that only confirm a step happened. Clear, simple text beats complete text.
 
-Read one of `examples/meet-the-shell/lab.md` or `examples/move-around/lab.md` before writing, and match its shape.
+Start from [Back up a note](examples/back-up-a-note/lab.md). It works as written. Run `tiro lab new <slug>` or copy the example into a new lesson folder and set its slug. Adapt the story, commands, expected output and checks as a unit. The longer examples [Meet the shell](examples/meet-the-shell/lab.md) and [Move around](examples/move-around/lab.md) show how to teach a new tool across several sections.
 
-## The lesson, in order
+## Lesson template
 
-1. Front matter: `kind: Lab`, `slug: tirobox-<title words>`, `title`, one-line `description`, `topics`, `length`, `objectives`, `mode: lesson`, `ttl`, `machines`, `tasks` (the checks).
-2. Title (`#`), then one or two sentences on what the student will learn. Nothing else before the first section.
-3. Sections (`##`), one idea each, in this order inside:
-   - one or two short paragraphs: what it is, why it matters
-   - a diagram when there is a structure, a flow or a command with parts
-   - each new command: what it does, its usage, the options this lesson uses, the example (see Introducing a command)
-   - what the output means, output in double backticks
-   - the checkpoint, when the section produced something to check
-4. A closing lesson may add one section after its last checkpoint naming what was broken.
-5. Commands in this lesson: a table (Command, What it does, Manual), then "Other commands worth knowing:" with a second table.
-6. Go further: `::details{summary="Go further"}`, a few sentences, one bounded thing to try, nothing checked.
-7. Recap: two bullets on what the student did, then `**Ask yourself:**` and one question. The Recap is the only list in the lesson.
+1. Fill in the title, short description, objectives and estimated length. Set the machine, session time and a check for each task ID. Use `mode: lesson`.
+2. Open with a concrete goal in one or two sentences. Give the learner a reason to care about the result.
+3. Walk through an example. Introduce the idea when it becomes useful, give a runnable command and explain the result. Put a diagram where the reader needs to follow a relationship.
+4. Let the learner apply the same idea to a new case. Specify the result and how to verify it. Put the full solution in one hint on the final checkpoint.
+5. Close with `## Commands in this lesson`, one ungraded `::details{summary="Go further"}` experiment and `## Recap`. Give two concrete takeaways and one unanswered **Ask yourself:** question about a changed situation.
 
-Guidance fades: early sections give every command; the last section teaches the pieces and asks the student to combine them, and its checkpoint is the one with a hint.
+Use the section names that suit the problem. Context, action, observation and explanation can share a paragraph. A fully guided introduction may omit the hint. In a capstone each independent problem can have its own hint.
 
 ## Introducing a command
 
@@ -44,13 +37,21 @@ makes any missing folders too:
 - The usage pattern goes in double backticks (not copyable): ``cp source destination``.
 - Teach only the options this lesson uses. Say optional parts in words, never as `[brackets]`.
 - A command with no options or arguments (`pwd`) gets one sentence, no usage line.
-- A main command with options or two arguments gets a `command_parts` diagram.
+- Draw the parts of a command when their order or grouping is hard to see.
 
 ## Writing
 
-The model sentence: "When you see this error, check where you are with `pwd`, or use the full path that starts with `/`."
+Write as an experienced colleague working alongside the learner. Use “you”, natural contractions and short paragraphs. Vary the rhythm. A practical reason to do the next step usually supplies enough context.
 
-- Short sentences, one idea each.
+After a command, point to something the learner can check. Explain a surprising result where it occurs. If a command prints nothing, say where its output went and how to check it.
+
+| Avoid | Prefer |
+|---|---|
+| “Straight back to the prompt? That's what we wanted.” | “The prompt returns without printing the time. `>` sent it to `~/note.txt`. Read the file with `cat ~/note.txt`.” |
+| “Great job! You did it!” | “The backup still says ``Meet at noon`` after you changed the note.” |
+
+Save questions for a prediction, investigation or decision. Give the learner space to answer. Cut canned praise, imaginary reactions, product pitches and repeated instructions. Keep explanations and troubleshooting beside the relevant command. The checkpoint records evidence.
+
 - Everyday words: folder, go to, shows, means. Bold a term once, then say plainly what it is.
 - Short paragraphs. No bullet lists in the body.
 - Single backticks for what the student types: it copies on a click. Double backticks for output, errors, usage patterns and commands shown but not meant to be run.
@@ -60,7 +61,7 @@ The model sentence: "When you see this error, check where you are with `pwd`, or
 - A command that fails on purpose: the sentence before says "This one fails on purpose"; its comment stays plain; a `::note{kind="warning"}` under it names the error and why.
 - With two or more machines, say which machine each step runs on: "On [web](tab:web), ...".
 - No dash separators.
-- 20 to 30 minutes of work. Past that, split it into two lessons.
+- Estimate the time from a trial run. Split a long lesson where a second goal begins.
 
 ## Checkpoints
 
@@ -76,12 +77,14 @@ Your home folder has a `projects` folder with `notes` inside it.
 
 - Title starts with "Checkpoint:". Body is one line: what is now true. `::done` says what the check established.
 - The check passes only on something the student did: it fails on the untouched machine and accepts any correct way there.
-- A lesson that makes no files checks the shell history, `/home/student/.zsh_history`, written as each command runs. Match with `(^|;)`, for example `grep -qE '(^|;) *date +(-u|--utc)' /home/student/.zsh_history`.
+- Only when the learning goal is to run a particular command and there is no observable result, check the shell history, `/home/student/.zsh_history`, written as each command runs. Match with `(^|;)`, for example `grep -qE '(^|;) *date +(-u|--utc)' /home/student/.zsh_history`.
 - Hints: none on steps the prose already walks through; one on the open-ended checkpoint, and it is the answer.
 - A passed checkpoint is not checked again, so a later step may undo what an earlier check saw.
 - `pgrep -f word` in a check matches the check itself. Match the process name (`pgrep -x spinner`), the user (`-u student`) or the line's start (`'^sleep 600'`).
 
 ## The commands table
+
+Include the commands the learner used. Add another reference table only if it helps them continue independently.
 
 ```markdown
 | Command | What it does | Manual |
@@ -93,26 +96,13 @@ Manual links: `https://manpages.debian.org/<name>.<section>` for programs; the z
 
 ## Diagrams
 
-Use one wherever a picture is easier than a paragraph: a structure, a flow, a mapping, and every main command with options. Two to seven per lesson.
+Use the [lesson diagram system](diagrams/README.md) and [copyable drawing template](diagrams/example.py). Show one relationship the student needs to see. If a sentence explains it just as well, skip the picture.
 
-- The look: dark card `#1f2226`, a short upper-case mono title, green `#82e778` for you, here, the thing to notice; blue `#7b9dc9` for the other thing; red `#ff6b6b` only for wrong.
-- Inter for words, JetBrains Mono for code (both in `fonts/`). A label is one to three words.
-- Wireframes for anything on a screen: draw the terminal window, not a box saying "terminal".
-- PNG only: SVG pictures are refused.
-- Alt text says what the diagram shows, in a sentence. No square brackets in alt text: they end the image link.
-- The author's logo, if they want it: `use_logo("logo.png")` (PNG or SVG) before drawing puts it top right of every diagram.
-
-The kit, `diagrams/kit.py` (read its docstrings): `command_parts`, `token_parts`, `mapping`, `tree`, `terminal` with `PROMPT` and `step`, and `Diagram` with `box`, `arrow`, `elbow`, `text`, `spans`. Keep a lesson's drawing in a `draw.py` beside its `lab.md` writing SVGs into `static/`, as `diagrams/example.py` does, then:
-
-```sh
-# draw, then turn each SVG into a PNG with the kit's fonts
-python3 draw.py
-sh <skill>/diagrams/render.sh static/*.svg
-```
-
-It needs Python 3 and `rsvg-convert` (`brew install librsvg`, `apt install librsvg2-bin`). Without them, tell the author and write the lesson without diagrams.
-
-`command_parts` kinds: `sudo`, `cmd`, `sub` (a subcommand), `opt`, `arg`. JetBrains Mono has no `⋮`; write `...`.
+- Use a light wireframe. Pick `command` to label a command, `wireframe` to connect files, terminals or browsers, and `route` for a network path.
+- Draw the objects learners see. Label each connection and highlight one line, command part or arrow in blue. Keep the highlighted item clear in grayscale.
+- Use the bundled Geist fonts and 400-unit canvas. Keep the diagram symbol, teal title band and pale dot grid so a figure stands apart from the lesson text and command blocks. Verify the PNG at 320 px and in a desktop lesson panel. Split crowded figures.
+- Keep filenames stable. Use a short sentence for alt text that explains the result without relying on color. Avoid square brackets in alt text.
+- Keep code examples runnable even if the diagram is unavailable. Include only the referenced PNGs in `static/`.
 
 ## The lesson machine
 

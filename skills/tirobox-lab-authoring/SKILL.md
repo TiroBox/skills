@@ -8,7 +8,8 @@ description: Write, validate, preview, push and publish hands-on labs for TiroBo
 A lab is a folder: `lab.md` (front matter, then the page the student reads), optional `static/` for pictures, `scripts/` for init scripts. Students get real Linux machines in the browser; each task has a check that decides whether they did it.
 
 - The grammar, keys, limits and refusals: the `lab_reference` tool. Read it before writing.
-- How a lesson reads and looks: `design.md` in this skill.
+- For a lesson, read [the writing guide](design.md) and [Back up a note](examples/back-up-a-note/lab.md). This runnable template also works with older CLIs. Keep playgrounds and exams in their own formats.
+- Write like an instructor sitting beside the learner. Give them a reason to try a command, describe what they can observe and explain why it matters. Skip staged reactions and questions you immediately answer.
 
 ## How you talk
 
@@ -35,6 +36,7 @@ Their own account is in `orgs` too, with the role `personal`: it is not an organ
    - Do they have a spec, a markdown draft or a structure to follow? Yes: follow it within `lab_reference`, say what cannot fit. No: `design.md`.
    - Do they want their organisation's logo on the diagrams? Yes: ask for the file (PNG or SVG).
 4. Write the lab: `tiro lab new <slug>` through their shell, or by hand. Slug `tirobox-<title-in-kebab-case>` unless they pick one.
+   For a lesson, adapt the goal, guided example, independent exercise and matching checks together. If the CLI produces a different starter, use the bundled template with the new slug. Close with the commands used, one optional experiment, two recap points and a question that asks the learner to apply the idea.
 5. `lab_validate` until `ok`. Fix the line the refusal names.
 6. `preview_start`: a private copy, the real lab untouched. On `failed`: read `failure_code`, `failure_reason`, `init_runs`, fix, start again.
 7. Prove every task:
