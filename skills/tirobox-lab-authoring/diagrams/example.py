@@ -11,16 +11,16 @@ from worksheet import command, route, wireframe  # noqa: E402
 out = Path(__file__).resolve().parent / "static"
 command(
     out / "copy.png",
-    "Copy a note",
+    "The cp command",
     "station",
-    [("cp", "Copy a file"), ("note.txt", "Read this file"), ("note.bak", "Write here")],
+    [("cp", "the copy tool"), ("note.txt", "the original"), ("note.bak", "the copy")],
     focus=2,
 )
 wireframe(
     out / "backup.png",
-    "After the meeting moves",
+    "The backup after an edit",
     ("file", "note.bak", ["Meet at noon"]),
-    link="Read both files after editing note.txt",
+    link="Editing note.txt leaves it alone",
     second=(
         "terminal",
         "station",
@@ -30,10 +30,10 @@ wireframe(
 )
 route(
     out / "route.png",
-    "A ping across two networks",
+    "The path of a ping",
     ("laptop", "10.0.1.20"),
     ("server", "10.0.2.20"),
     "router",
-    links=("Left LAN", "Right LAN"),
+    links=("left LAN", "right LAN"),
     ports=("10.0.1.10", "10.0.2.10"),
 )

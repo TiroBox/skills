@@ -11,11 +11,10 @@ PAPER = "#ffffff"
 INK = "#1b2233"
 TEXT = "#2b3748"
 BLUE = "#2f5a94"
-EDGE = "#657286"
+EDGE = "#7f8ba3"
 FIELD = "#e3ebf7"
-TEAL = "#1b6a6a"
-BOARD = "#e1f0ef"
-CHROME = "#f5f7fa"
+BOARD = "#d9e0ec"
+CHROME = "#f6f8fc"
 MONO = "Geist Mono, JetBrains Mono, monospace"
 SANS = "Geist, Inter, sans-serif"
 
@@ -29,19 +28,11 @@ class Figure:
         self.height = height + 8
         self.parts = [
             f'<rect width="400" height="{self.height}" fill="{BOARD}"/>',
-            f'<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.85" fill="{TEAL}" opacity=".14"/></pattern>',
-            f'<rect width="400" height="{self.height}" fill="url(#dots)"/>',
-            f'<rect width="400" height="42" fill="{TEAL}"/>',
         ]
-        self.line(
-            "M24 11h8v6h-8Z M18 25h8v6h-8Z M30 25h8v6h-8Z M28 17v4 M22 25v-4h12v4",
-            PAPER,
-            1.6,
-        )
-        self.text(50, 27, title, PAPER, 18, bold=True)
+        self.text(20, 35, title, bold=True)
         if kit.LOGO:
             self.parts.append(
-                f'<image href="{kit.LOGO}" x="302" y="8" width="78" height="26" preserveAspectRatio="xMaxYMid meet"/>'
+                f'<image href="{kit.LOGO}" x="302" y="17" width="78" height="26" preserveAspectRatio="xMaxYMid meet"/>'
             )
         self.parts.append('<g transform="translate(0 8)">')
 
@@ -81,16 +72,25 @@ class Figure:
 
 
 def window(fig, y, kind, name, lines, focus=None):
-    """Draw a file, terminal or browser. Return the bottom edge for a connector."""
+    """Draw a file, table, terminal or browser. Return the bottom edge.
+
+    A name like "box / After" puts After at the right. A table's name is its header row.
+    """
     if not 1 <= len(lines) <= 5 or any(len(line) > 34 for line in lines):
         raise ValueError("Use 1 to 5 lines of at most 34 characters")
     if focus is not None and not 0 <= focus < len(lines):
         raise ValueError("Focus must select a visible line")
-    if len(name) > 29:
+    if len(name) > (34 if kind == "table" else 29):
         raise ValueError("Shorten the window label")
     bottom = y + 51 + 28 * len(lines)
     if kind == "file":
         fig.line(f"M20 {y}H354l26 26V{bottom}H20Z M354 {y}v26h26", fill=PAPER)
+        fig.text(36, y + 25, name, mono=True, bold=True)
+    elif kind == "table":
+        fig.line(
+            f"M26 {y}H374q6 0 6 6V{bottom - 6}q0 6 -6 6H26q-6 0 -6 -6V{y + 6}q0 -6 6 -6Z",
+            fill=PAPER,
+        )
         fig.text(36, y + 25, name, mono=True, bold=True)
     elif kind in ("terminal", "browser"):
         fig.line(f"M20 {y + 36}v-30q0 -6 6 -6H374q6 0 6 6v30", fill=CHROME)
@@ -99,7 +99,9 @@ def window(fig, y, kind, name, lines, focus=None):
             fig.line(f"M34 {y + 12}l6 6 -6 6 m10 0h8", INK, 2)
         else:
             fig.line(f"M35 {y + 18}h17m-11 -6l-6 6 6 6", INK, 2)
+        name, _, tag = name.partition(" / ")
         fig.text(64, y + 24, name, bold=True)
+        fig.text(366, y + 24, tag, TEXT, anchor="end")
     else:
         raise ValueError(f"Unknown window type {kind}")
     fig.line(f"M20 {y + 36}H380", EDGE, 1)

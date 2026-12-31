@@ -100,7 +100,7 @@ Use the [lesson diagram system](diagrams/README.md) and [copyable drawing templa
 
 - Use a light wireframe. Pick `command` to label a command, `wireframe` to connect files, terminals or browsers, and `route` for a network path.
 - Draw the objects learners see. Label each connection and highlight one line, command part or arrow in blue. Keep the highlighted item clear in grayscale.
-- Use the bundled Geist fonts and 400-unit canvas. Keep the diagram symbol, teal title band and pale dot grid so a figure stands apart from the lesson text and command blocks. Verify the PNG at 320 px and in a desktop lesson panel. Split crowded figures.
+- Use the bundled Geist fonts and 400-unit canvas. Keep the plain slab ground so a figure stands apart from the lesson text and command blocks. Name its parts by the [naming rules](diagrams/README.md#name-the-parts). Verify the PNG at 320 px and in a desktop lesson panel. Split crowded figures.
 - Keep filenames stable. Use a short sentence for alt text that explains the result without relying on color. Avoid square brackets in alt text.
 - Keep code examples runnable even if the diagram is unavailable. Include only the referenced PNGs in `static/`.
 

@@ -27,7 +27,7 @@ Use `command(path, title, host, parts, focus=...)` for two to four pairs of word
 
 Use `wireframe(path, title, first, link=..., second=...)` to connect two views. Name the action on the arrow. For a single view, leave out both `link` and `second`.
 
-Each view takes a kind (`file`, `terminal` or `browser`), a name and one to five lines of up to 34 characters. Add a zero-based line number to the view that deserves attention. Keep the file name, prompt, spelling and case consistent with the lesson. Trim unrelated lines.
+Each view takes a kind (`file`, `table`, `terminal` or `browser`), a name and one to five lines of up to 34 characters. Add a zero-based line number to the view that deserves attention. Keep the file name, prompt, spelling and case consistent with the lesson. Trim unrelated lines. For two states of one machine, name the views `box / Before` and `box / After`: the state is drawn at the right. A table takes its header row as the name.
 
 ![After the original changes to two, reading the backup still gives noon.](static/backup.png)
 
@@ -37,14 +37,24 @@ Use `route(path, title, source, destination, device, links=..., ports=...)` to f
 
 ![The laptop sends the ping to 10.0.1.10 and the router forwards it through 10.0.2.10 to the server.](static/route.png)
 
+## Name the parts
+
+| Part | Rule | Example |
+|---|---|---|
+| Title | A short phrase for what the picture shows, never an instruction | The path of a ping |
+| View | The machine, file or address as the lesson writes it | `box`, `before.txt` |
+| State | Before or After, at the right of the view | `box / After` |
+| Arrow | What happens between the two views | systemd starts a new process |
+| Command part | A few plain words for what it is | the log reader |
+
 ## Visual rules
 
 | Element | Rule |
 |---|---|
-| Canvas | Use a pale teal dot grid `#e1f0ef`, 400 units across with 20 units of inset. Export at 2×. |
-| Type | Use Geist Semibold 18 for titles, Geist 16 for labels and Geist Mono 16 for commands and output. |
-| Heading | Start each figure with the diagram symbol and a white title on TiroBox teal `#1b6a6a`. The band and grid separate the illustration from the lesson, even in grayscale. |
-| Objects | Keep the objects white. Give terminals a prompt, files a folded corner and network devices a recognizable outline. Use ink `#1b2233`, edges `#657286` and pale headers `#f5f7fa`. |
+| Canvas | Use the plain slab `#d9e0ec`, 400 units across with 20 units of inset. Export at 2×. |
+| Type | Use Geist Semibold 16 for titles, Geist 16 for labels and Geist Mono 16 for commands and output. |
+| Heading | Start each figure with its title in ink on the slab. The slab separates the illustration from the lesson and its command blocks. Add no band, symbol or pattern. |
+| Objects | Keep the objects white. Give terminals a prompt, files a folded corner and network devices a recognizable outline. Use ink `#1b2233`, edges `#7f8ba3` and pale headers `#f6f8fc`. |
 | Connections | Label each transition. Point the arrow at the receiving object. |
 | Focus | Highlight one command part, line or connection in blue `#2f5a94`. Pair it with a heavier stroke or a bar on `#e3ebf7` so it stays clear in grayscale. |
 
