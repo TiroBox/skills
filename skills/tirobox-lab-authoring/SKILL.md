@@ -86,6 +86,30 @@ Machine size, `resources: {cpus: <n>, mem: <n>MiB}`:
 - An exam checks only at submit, so `preview_check` refuses it. Prove its checks in a copy with `mode: lesson`, then push the exam.
 - Fast and quiet: `-q`, `-s`, `-m 2` on curl, a short `timeout:`.
 
+## Questions in a lesson
+
+Needs `tiro` v0.19.0 or newer. Ask one only where a machine cannot show the answer, such as why something failed. When a script can check the work, write a task.
+
+```markdown
+::question{id="why-refused" title="Why is the connection refused?"}
+`curl localhost:8080` answers "connection refused", and `ss -tln` lists no port 8080.
+
+- [x] Nothing listens on the port
+- [ ] A firewall drops the packets
+- [ ] The name does not resolve
+
+::done
+A refusal comes back at once from a host that has nothing on that port. A
+firewall that drops packets leaves you waiting.
+::
+::
+```
+
+- A question counts as one check and has no `tasks` entry. Lessons only: an exam refuses it, a playground ignores it.
+- Wrong options are mistakes students really make. Always write `::done`: say why the right one is right.
+- For a typed answer, `::answer` blocks replace the options. `lab_reference` has the rules.
+- `preview_check` with no task skips questions. Ask the author to try each on the preview's lab page (`preview_open`), a wrong answer and then the right one.
+
 ## Modes, saving, machines
 
 - `mode: lesson` (default): prose with checkpoints. `playground`: a machine, no checks. `exam`: graded once at submit.
